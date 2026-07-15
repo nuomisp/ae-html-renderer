@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>LiveCraft HTML Renderer</title>
+    <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+    <!-- Hidden file pickers for CEP Node environment -->
+    <input type="file" id="html-file-input" accept=".html,.htm" style="display: none;">
+    <input type="file" id="folder-file-input" webkitdirectory directory style="display: none;">
+
+    <div class="panel-container">
+        <!-- Title Header -->
+        <header class="panel-header">
+            <h1 class="glow-text">LiveCraft</h1>
+            <p class="subtitle-text">HTML-to-Video Renderer</p>
+        </header>
+
+        <!-- Main Form -->
+        <main class="panel-body">
+            <!-- 1. HTML File Selection -->
+            <div class="input-group">
+                <label>🌐 HTML 网页文件</label>
+                <div class="file-picker-wrapper">
+                    <input type="text" id="html-path" placeholder="请选择或拖入 HTML 文件..." readonly>
+                    <button class="picker-btn" id="browse-html-btn">浏览</button>
+                </div>
+            </div>
+
+            <!-- 2. Output Folder Selection -->
+            <div class="input-group">
+                <label>📁 序列帧输出目录</label>
+                <div class="file-picker-wrapper">
+                    <input type="text" id="output-path" placeholder="自动生成在项目暂存区..." readonly>
+                    <button class="picker-btn" id="browse-output-btn">浏览</button>
+                </div>
+            </div>
+
+            <!-- 3. Resolution & Time Options -->
+            <div class="options-row">
+                <div class="input-group half">
+                    <label>宽度 (px)</label>
+                    <input type="number" id="width-val" value="1920">
+                </div>
+                <div class="input-group half">
+                    <label>高度 (px)</label>
+                    <input type="number" id="height-val" value="1080">
+                </div>
+            </div>
+
+            <div class="options-row">
+                <div class="input-group half">
+                    <label>帧率 (FPS)</label>
+                    <input type="number" id="fps-val" value="30">
+                </div>
+                <div class="input-group half">
+                    <label>总帧数</label>
+                    <input type="number" id="frames-val" value="150">
+                </div>
+            </div>
+
+            <!-- 4. JS Control Code -->
+            <div class="input-group">
+                <label>⚙️ 帧控制 JS 表达式</label>
+                <input type="text" id="js-template-val" value="window.seekToFrame({frame})" placeholder="例如: window.seekTo({frame})">
+                <p class="help-text">支持 {frame} 帧索引占位符，{time} 毫秒占位符</p>
+            </div>
+
+            <!-- Action Trigger -->
+            <button class="action-btn" id="start-btn">
+                <span>⚡ 开始渲染并导入 AE</span>
+            </button>
+        </main>
+    </div>
+
+    <!-- Processing Overlay -->
+    <div id="loading-overlay" class="overlay">
+        <div class="glass-card loader-card">
+            <div class="spinner"></div>
+            <h3 id="loader-title">正在启动 Chromium...</h3>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar-fill"></div>
+            </div>
+            <p id="loader-status">帧 0/0 (0%)</p>
+            <button class="cancel-btn" id="cancel-btn">取消渲染</button>
+        </div>
+    </div>
+
+    <!-- CSInterface and Custom Controller Scripts -->
+    <script src="./CSInterface.js"></script>
+    <script src="./main.js"></script>
+</body>
+</html>

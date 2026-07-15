@@ -1,0 +1,298 @@
+:root {
+    --bg-main: #16161a;
+    --bg-card: rgba(28, 28, 35, 0.6);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --text-main: #ffffff;
+    --text-muted: #8e8e9f;
+    --primary-glow: #00c6ff;
+    --primary-glow-dark: #0072ff;
+    --accent: #ff007f;
+    --btn-hover: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    width: 100%;
+    height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    font-size: 13px;
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.panel-container {
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-height: 100%;
+}
+
+.panel-header {
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+.glow-text {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #ffffff 30%, var(--primary-glow) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 15px rgba(0, 198, 255, 0.25);
+}
+
+.subtitle-text {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+}
+
+.panel-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    text-align: left;
+}
+
+.input-group label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.input-group input[type="text"],
+.input-group input[type="number"] {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-main);
+    padding: 0.6rem 0.8rem;
+    outline: none;
+    font-size: 0.9rem;
+    transition: all 0.25s ease;
+}
+
+.input-group input:focus {
+    border-color: var(--primary-glow);
+    box-shadow: 0 0 8px rgba(0, 198, 255, 0.15);
+}
+
+.file-picker-wrapper {
+    display: flex;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.file-picker-wrapper input {
+    flex-grow: 1;
+}
+
+.picker-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    border-radius: 8px;
+    padding: 0 1rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-size: 0.85rem;
+}
+
+.picker-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.options-row {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.half {
+    width: 50%;
+}
+
+.help-text {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 0.1rem;
+    line-height: 1.2;
+}
+
+/* Action button with animations */
+.action-btn {
+    background: var(--btn-hover);
+    border: none;
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 0.85rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 198, 255, 0.3);
+    transition: all 0.3s ease;
+    margin-top: 0.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.action-btn::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        to bottom right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0) 40%,
+        rgba(255, 255, 255, 0.3) 50%,
+        rgba(255, 255, 255, 0) 60%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: rotate(45deg);
+    transition: all 0.6s ease;
+}
+
+.action-btn:hover {
+    box-shadow: 0 6px 20px rgba(0, 198, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.action-btn:hover::after {
+    left: 120%;
+    top: 120%;
+}
+
+.action-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 8px rgba(0, 198, 255, 0.2);
+}
+
+/* Overlay loading popup */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.overlay.active {
+    display: flex;
+}
+
+.glass-card {
+    background: rgba(30, 30, 40, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    width: 85%;
+    max-width: 320px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Glowing spinner animation */
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid rgba(0, 198, 255, 0.1);
+    border-top-color: var(--primary-glow);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    box-shadow: 0 0 15px rgba(0, 198, 255, 0.2);
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0.5rem 0;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--btn-hover);
+    box-shadow: 0 0 8px rgba(0, 198, 255, 0.6);
+    border-radius: 4px;
+    transition: width 0.1s ease;
+}
+
+#loader-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+#loader-status {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.cancel-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 0, 127, 0.3);
+    color: var(--accent);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.25s;
+    margin-top: 0.4rem;
+}
+
+.cancel-btn:hover {
+    background: rgba(255, 0, 127, 0.1);
+    border-color: var(--accent);
+}

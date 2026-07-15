@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Futuristic HUD AE Render Test</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: transparent;
+        }
+        #canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Define standard rendering resolution
+        canvas.width = 1920;
+        canvas.height = 1080;
+
+        // Custom frame-stepping seek function called by the AE plugin
+        window.seekToFrame = function(frameIndex) {
+            // 1. Clear the canvas to maintain transparency
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+
+            // --- Draw Futuristic Sci-Fi HUD ---
+
+            // A. Draw Outer Scanning Rings
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate((frameIndex * Math.PI) / 180); // Slowly rotate
+            
+            // Outer dashed circle
+            ctx.strokeStyle = "rgba(0, 255, 128, 0.4)";
+            ctx.lineWidth = 2;
+            ctx.setLineDash([20, 15]);
+            ctx.beginPath();
+            ctx.arc(0, 0, 400, 0, 2 * Math.PI);
+            ctx.stroke();
+
+            // Inner cyan ring with gaps
+            ctx.strokeStyle = "rgba(0, 229, 255, 0.6)";
+            ctx.lineWidth = 4;
+            ctx.setLineDash([120, 40]);
+            ctx.beginPath();
+            ctx.arc(0, 0, 350, 0, 2 * Math.PI);
+            ctx.stroke();
+
+            // B. Draw Spinning Tech Crosshair
+            ctx.rotate(-(frameIndex * 2.5 * Math.PI) / 180); // Spin faster in opposite direction
+            ctx.strokeStyle = "rgba(255, 0, 128, 0.7)";
+            ctx.lineWidth = 3;
+            ctx.setLineDash([10, 80]);
+            ctx.beginPath();
+            ctx.arc(0, 0, 150, 0, 2 * Math.PI);
+            ctx.stroke();
+            
+            // Central ticks
+            ctx.strokeStyle = "rgba(0, 229, 255, 0.8)";
+            ctx.lineWidth = 2;
+            ctx.setLineDash([]);
+            for (let i = 0; i < 4; i++) {
+                ctx.rotate(Math.PI / 2);
+                ctx.beginPath();
+                ctx.moveTo(110, 0);
+                ctx.lineTo(130, 0);
+                ctx.stroke();
+            }
+            ctx.restore();
+
+            // C. Draw Center Core Pulse
+            const pulseRadius = 50 + Math.sin(frameIndex * 0.15) * 15;
+            const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, pulseRadius);
+            glow.addColorStop(0, "rgba(0, 229, 255, 0.85)");
+            glow.addColorStop(0.3, "rgba(0, 229, 255, 0.3)");
+            glow.addColorStop(1, "rgba(0, 229, 255, 0)");
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(cx, cy, pulseRadius, 0, 2 * Math.PI);
+            ctx.fill();
+
+            // D. Draw Scanlines / Target lock indicators
+            ctx.strokeStyle = "rgba(0, 255, 128, 0.5)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            // Horizontal laser line
+            ctx.moveTo(cx - 450, cy);
+            ctx.lineTo(cx - 180, cy);
+            ctx.moveTo(cx + 180, cy);
+            ctx.lineTo(cx + 450, cy);
+            // Vertical laser line
+            ctx.moveTo(cx, cy - 450);
+            ctx.lineTo(cx, cy - 180);
+            ctx.moveTo(cx, cy + 180);
+            ctx.lineTo(cx, cy + 450);
+            ctx.stroke();
+
+            // E. Draw Sci-Fi HUD Text and Data Readouts
+            ctx.fillStyle = "rgba(0, 255, 128, 0.9)";
+            ctx.font = "bold 20px monospace";
+            
+            // Top Left Info
+            ctx.textAlign = "left";
+            ctx.fillText("SYSTEM: ONLINE", cx - 440, cy - 410);
+            ctx.fillText("TARGET: RESOLVED", cx - 440, cy - 380);
+            
+            // Top Right Coordinates (Simulate changing numbers)
+            ctx.textAlign = "right";
+            const simX = (120.456 + Math.sin(frameIndex * 0.05) * 0.02).toFixed(5);
+            const simY = (31.789 + Math.cos(frameIndex * 0.05) * 0.02).toFixed(5);
+            ctx.fillText(`GPS X: ${simX}`, cx + 440, cy - 410);
+            ctx.fillText(`GPS Y: ${simY}`, cx + 440, cy - 380);
+
+            // F. Large Center Digital Frame Counter
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 64px sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.shadowColor = "rgba(0, 229, 255, 0.8)";
+            ctx.shadowBlur = 15;
+            
+            // Pad frame index to 4 digits
+            const frameText = "L-0" + frameIndex.toString().padStart(3, '0');
+            ctx.fillText(frameText, cx, cy);
+            
+            // Clear shadow settings for next renders
+            ctx.shadowBlur = 0;
+        };
+
+        // Render initial state
+        window.seekToFrame(0);
+    </script>
+</body>
+</html>
